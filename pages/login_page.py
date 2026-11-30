@@ -1,21 +1,18 @@
-from selenium.webdriver.common.by import By
-from locaters.login import Loclogin
+from locaters.login import LoginLocators
+from pages.base_page import BasePage
 
-class Login:
-    def __init__(self,driver):
-        self.driver = driver
-
+class LoginPage(BasePage):
     def input_username(self,username):
-        self.driver.find_element(By.ID,Loclogin.username_input).send_keys(username)
+        self.type(LoginLocators.USERNAME_INPUT, username)
 
     def input_password(self,password):
-        self.driver.find_element(By.ID,Loclogin.password_input).send_keys(password)
+        self.type(LoginLocators.PASSWORD_INPUT, password)
 
     def click_login_button(self):
-        self.driver.find_element(By.ID,Loclogin.login_button).click()
+        self.click(LoginLocators.LOGIN_BUTTON)
         
     def is_error_displayed(self):
-        return self.driver.find_element(By.XPATH, '//h3[@data-test="error"]').is_displayed()
+        return self.is_visible(LoginLocators.ERROR_MESSAGE)
 
     def get_error_text(self):
-        return self.driver.find_element(By.XPATH, '//h3[@data-test="error"]').text
+        return self.text(LoginLocators.ERROR_MESSAGE)

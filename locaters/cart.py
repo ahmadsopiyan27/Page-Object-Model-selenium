@@ -1,14 +1,17 @@
 
 
-class LocCart:
-    add_cart_backpack = 'add-to-cart-sauce-labs-backpack'
-    add_cart_bike_light = 'add-to-cart-sauce-labs-bike-light'
-    add_cart_tshirt = 'add-to-cart-sauce-labs-bolt-t-shirt'
-    cart_icon = 'shopping_cart_link'
-    checkout_button = 'checkout'
-    first_name_input = 'first-name'
-    last_name_input = 'last-name'
-    postal_code_input = 'postal-code'
-    continue_button = 'continue'
-    finish_button = 'finish'
-    order_status_text = 'complete-header'
+from selenium.webdriver.common.by import By
+
+
+class CartLocators:
+    BACKPACK = (By.ID, "add-to-cart-sauce-labs-backpack")
+    BIKE_LIGHT = (By.ID, "add-to-cart-sauce-labs-bike-light")
+    TSHIRT = (By.ID, "add-to-cart-sauce-labs-bolt-t-shirt")
+    CART_ICON = (By.CLASS_NAME, "shopping_cart_link")
+    CHECKOUT_BUTTON = (By.ID, "checkout")
+    FIRST_NAME_INPUT = (By.ID, "first-name")
+    LAST_NAME_INPUT = (By.ID, "last-name")
+    POSTAL_CODE_INPUT = (By.ID, "postal-code")
+    CONTINUE_BUTTON = (By.ID, "continue")
+    FINISH_BUTTON = (By.ID, "finish")
+    ORDER_STATUS = (By.CLASS_NAME, "complete-header")

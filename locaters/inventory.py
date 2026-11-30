@@ -1,3 +1,5 @@
-class LocInventory :
-    title_text = '//*[@id="header_container"]/div[1]/div[2]/div'
-    
+from selenium.webdriver.common.by import By
+
+
+class InventoryLocators:
+    TITLE = (By.CLASS_NAME, "app_logo")

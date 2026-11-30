@@ -1,16 +1,6 @@
-from selenium.webdriver.common.by import By
-from locaters.inventory import LocInventory
-from selenium.webdriver.common.action_chains import ActionChains
+from locaters.inventory import InventoryLocators
+from pages.base_page import BasePage
 
-class Inventory :
-    def __init__(self, driver):
-        self.driver = driver
-
-
+class InventoryPage(BasePage):
     def check_title(self):
-        title = self.driver.find_element(By.XPATH,LocInventory.title_text ).text
-
-        return title
-    
-    
-    
+        return self.text(InventoryLocators.TITLE)
